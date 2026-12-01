@@ -61,7 +61,7 @@ async def add_traing(body: WorkoutIn):
 
     if not hmac.compare_digest(calc_hash, got_hash):
         return {"ok": False, "error": "bad hash"}
-    conn = sqlite3.connect(r"C:\Users\User\PycharmProjects\PythonProject1aa\sportdiary_bot.db")
+    conn = sqlite3.connect("sportdiary_bot.db")
     cur = conn.cursor()
     cur.execute(
         "INSERT INTO planned_trainings (user_id, data, type, name, time, exercise) VALUES (?, ?, ?, ?, ?, ?)", (user["id"], body.data, body.type, body.name, body.time, body.exercises)
@@ -84,7 +84,7 @@ async def show_tr(body: InitDataOnly):
     if not hmac.compare_digest(calc_hash, got_hash):
         return {"ok": False, "error": "bad hash"}
 
-    conn = sqlite3.connect(r"C:\Users\User\PycharmProjects\PythonProject1aa\sportdiary_bot.db")
+    conn = sqlite3.connect("sportdiary_bot.db")
     cur = conn.cursor()
     cur.execute(
         "SELECT data from planned_trainings WHERE user_id = ?", (user["id"],)
@@ -107,7 +107,7 @@ async def day_btn_inf(body: InitDataanddata):
 
     if not hmac.compare_digest(calc_hash, got_hash):
         return {"ok": False, "error": "bad hash"}
-    conn = sqlite3.connect(r"C:\Users\User\PycharmProjects\PythonProject1aa\sportdiary_bot.db")
+    conn = sqlite3.connect("sportdiary_bot.db")
     cur = conn.cursor()
     cur.execute(
         "SELECT type, name, time, exercise, id from planned_trainings WHERE user_id = ? and data = ?", (user["id"], body.data)
@@ -139,7 +139,7 @@ async def delete_treing(body: InitDataandidtreing):
 
     if not hmac.compare_digest(calc_hash, got_hash):
         return {"ok": False, "error": "bad hash"}
-    conn = sqlite3.connect(r"C:\Users\User\PycharmProjects\PythonProject1aa\sportdiary_bot.db")
+    conn = sqlite3.connect("sportdiary_bot.db")
     cur = conn.cursor()
     cur.execute(
         "DELETE FROM planned_trainings WHERE id = ? AND user_id = ?", (body.treing_id, user["id"])
@@ -160,7 +160,7 @@ async def change_treing(body: Edittreing):
 
     if not hmac.compare_digest(calc_hash, got_hash):
         return {"ok": False, "error": "bad hash"}
-    conn = sqlite3.connect(r"C:\Users\User\PycharmProjects\PythonProject1aa\sportdiary_bot.db")
+    conn = sqlite3.connect("sportdiary_bot.db")
     cur = conn.cursor()
     cur.execute(
         "UPDATE planned_trainings SET type = ?, name = ?, time = ?, exercise = ? WHERE id = ? AND user_id = ?", (body.type, body.name, body.time, body.exercises, body.treing_id, user["id"])
