@@ -1,21 +1,20 @@
-# fly.toml app configuration file generated for sportdiary-backend on 2026-12-01T17:07:15Z
-#
-# See https://docs.fly.io/reference/configuration for information about how to use this file.
-#
-
-app = 'sportdiary-backend'
-primary_region = 'ewr'
+app = "sportdiary-backend"
+primary_region = "ewr"
 
 [build]
+
 [http_service]
-  internal_port = 8000
+  internal_port = 7040
   force_https = true
-  auto_stop_machines = 'stop'
+  auto_stop_machines = "stop"
   auto_start_machines = true
   min_machines_running = 0
-  processes = ['app']
+  processes = ["app"]
 
 [[vm]]
-  memory = '1gb'
-  cpu_kind = 'shared'
+  memory = "1gb"
+  cpu_kind = "shared"
   cpus = 1
+
+[processes]
+  app = "python miniapp_sportdiary.py"
